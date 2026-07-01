@@ -112,6 +112,13 @@ export const maternalAPI = {
   getAdvice: (logId) => apiRequest(`/maternal-care/advice/${logId}`)
 };
 
+export const billingAPI = {
+  getPlans: () => apiRequest("/billing/plans"),
+  createInvoice: (invoiceData) => apiRequest("/billing/invoice", "POST", invoiceData),
+  payInvoice: (invoiceId, paymentMethod) => apiRequest(`/billing/invoice/${invoiceId}/pay?payment_method=${paymentMethod}`, "POST"),
+  getHistory: () => apiRequest("/billing/history")
+};
+
 export function getImageUrl(filePath) {
   if (!filePath) return "";
   // filepath is usually D:\kadam\uploads\file.png or similar

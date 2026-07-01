@@ -7,7 +7,7 @@ import os
 from backend.app.core.config import settings
 from backend.app.core.database import SessionLocal
 from backend.app.core.init_db import init_db
-from backend.app.api.endpoints import auth, patients, scans, reports, analytics, maternal_care
+from backend.app.api.endpoints import auth, patients, scans, reports, analytics, maternal_care, billing
 
 app = FastAPI(
     title=settings.PROJECT_NAME,
@@ -34,6 +34,7 @@ app.include_router(scans.router, prefix=f"{settings.API_V1_STR}/scans", tags=["S
 app.include_router(reports.router, prefix=f"{settings.API_V1_STR}/reports", tags=["Clinical Reports"])
 app.include_router(analytics.router, prefix=f"{settings.API_V1_STR}/analytics", tags=["Dashboard Analytics"])
 app.include_router(maternal_care.router, prefix=f"{settings.API_V1_STR}/maternal-care", tags=["Maternal & Fetal Care"])
+app.include_router(billing.router, prefix=f"{settings.API_V1_STR}/billing", tags=["Billing & Charges"])
 
 @app.on_event("startup")
 def on_startup():

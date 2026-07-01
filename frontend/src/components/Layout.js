@@ -10,7 +10,8 @@ import {
   Activity,
   Menu,
   X,
-  Heart
+  Heart,
+  CreditCard
 } from "lucide-react";
 import { authAPI } from "../utils/api";
 
@@ -39,6 +40,7 @@ export default function Layout({ children }) {
     { name: "Analysis & Upload", href: "/upload", icon: UploadCloud },
     { name: "Scans History", href: "/scans", icon: Activity },
     { name: "Maternal & Fetal Care", href: "/maternal", icon: Heart },
+    { name: "Billing & Charges", href: "/billing", icon: CreditCard },
   ];
 
   if (!user) {
